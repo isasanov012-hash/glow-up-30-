@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>GLOW UP 30</title>
+<style>
+:root{--bg:#0c0d10;--panel:#17191f;--panel2:#20232b;--text:#f4f5f7;--muted:#a4a8b3;--accent:#b8f36b;--line:#2b2e37;--danger:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 15px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:18px}.tag{color:var(--accent);font-size:12px;font-weight:700}
+h1{font-size:30px;line-height:1.12;margin:8px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}
+p{margin:6px 0;color:var(--muted)}.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}
+.hero{background:linear-gradient(145deg,#1d2520,#17191f 60%)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted);font-size:13px}
+.big{font-size:34px;font-weight:850;letter-spacing:-1px}.bar{height:9px;background:#30343d;border-radius:99px;overflow:hidden;margin:10px 0}.bar>i{display:block;height:100%;background:var(--accent);width:0%;border-radius:99px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;position:sticky;top:0;background:var(--bg);z-index:3}
+nav button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 13px;border-radius:99px}
+nav button.active{background:var(--accent);color:#10130c;border-color:var(--accent);font-weight:800}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:#111;font-weight:800;font-size:14px}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button.danger{background:#3b2024;color:#ffb4b4}
+input,select,textarea{width:100%;background:#101217;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:11px;font:inherit;margin:5px 0 10px}
+label{display:block;font-size:13px;color:var(--muted);margin-top:9px}
+.task{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task input{width:19px;height:19px;accent-color:var(--accent);margin:3px 0 0}.task span{flex:1}
+.pill{font-size:11px;color:var(--accent);background:#283222;padding:4px 8px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:13px;padding:12px}.stat b{display:block;font-size:21px}
+.hidden{display:none!important}.notice{border-left:3px solid var(--accent);padding:9px 12px;background:#20251d;border-radius:8px;color:#dce8d1;font-size:13px;margin:10px 0}
+.warn{border-left-color:#e8b65e;background:#2b251b;color:#f3dfb6}.purchase{padding:12px 0;border-bottom:1px solid var(--line)}.purchase:last-child{border:0}
+.small{font-size:12px;color:var(--muted)}.checkline{display:flex;gap:8px;align-items:center}.checkline input{width:auto}
+footer{text-align:center;color:#737985;font-size:12px;margin-top:25px}
+@media(min-width:600px){.wrap{padding-top:28px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">GLOW UP <span class="tag">30 DAYS</span></div><div class="pill" id="dayPill">ДЕНЬ 1 / 30</div></div>
+  <section class="hero">
+    <div class="tag">ТВОЙ ПЛАН НА КАНИКУЛЫ</div>
+    <h1>Маленькие шаги.<br>Стабильный результат.</h1>
+    <p>Уход, сон, привычки и копилка — всё в одном месте.</p>
+    <div class="row" style="margin-top:18px"><div><div class="muted">Прогресс сегодня</div><div class="big" id="percent">0%</div></div><div style="text-align:right"><div class="muted">Дней в плане</div><b id="dayCount">1 из 30</b></div></div>
+    <div class="bar"><i id="progressBar"></i></div>
+    <div class="muted" id="dateLabel"></div>
+  </section>
+
+  <nav>
+    <button class="active" data-tab="today">Сегодня</button>
+    <button data-tab="plan">План</button>
+    <button data-tab="money">Копилка</button>
+    <button data-tab="rules">Правила</button>
+    <button data-tab="settings">Настройки</button>
+  </nav>
+
+  <main id="today" class="tab">
+    <section class="card">
+      <div class="row"><h2>Задачи на сегодня</h2><span class="pill" id="taskCount">0 / 0</span></div>
+      <div id="tasks"></div>
+      <button class="secondary" style="width:100%;margin-top:12px" id="resetToday">Снять все отметки за сегодня</button>
+    </section>
+    <section class="card">
+      <h2>Режим дня</h2>
+      <div class="grid">
+        <div class="stat"><span class="muted">Подъём</span><b id="wakeDisplay">09:00</b></div>
+        <div class="stat"><span class="muted">Отбой</span><b id="bedDisplay">22:30</b></div>
+        <div class="stat"><span class="muted">Телефон убрать</span><b id="phoneDisplay">21:45</b></div>
+        <div class="stat"><span class="muted">Будильник</span><b id="alarmDisplay">09:00</b></div>
+      </div>
+      <p id="sleepAdvice">Постарайся спать 8–10 часов.</p>
+    </section>
+    <section class="card">
+      <h2>Напоминания</h2>
+      <p id="reminderStatus">Проверь разрешение на уведомления в настройках.</p>
+      <button id="testNotify">Проверить уведомление</button>
+      <p class="small">Уведомления работают, пока эта страница открыта или приложение активно. Браузер может ограничивать уведомления, если полностью закрыть страницу.</p>
+    </section>
+  </main>
+
+  <main id="plan" class="tab hidden">
+    <section class="card"><h2>Твой план на 30 дней</h2><p>Не нужно выполнять всё идеально. Главное — регулярность и бережный уход.</p><div id="phasePlan"></div></section>
+    <section class="card"><h2>Ежедневная база</h2>
+      <p><b>Утро:</b> вода по жажде, мягкое умывание или просто тёплая вода, увлажняющий крем, SPF при выходе на улицу.</p>
+      <p><b>Вечер:</b> мягко очистить лицо, нанести увлажняющий крем, убрать телефон перед сном.</p>
+      <p><b>Кожа сухая:</b> не используй скрабы, лимон, соду, спиртовые лосьоны и горячую воду.</p>
+    </section>
+  </main>
+
+  <main id="money" class="tab hidden">
+    <section class="card">
+      <h2>Копилка Glow Up</h2>
+      <div class="grid">
+        <div class="stat"><span class="muted">Накоплено</span><b id="savedTotal">0 сом</b></div>
+        <div class="stat"><span class="muted">Следующая отметка</span><b id="nextMilestone">1000 сом</b></div>
+      </div>
+      <label for="addAmount">Сколько сом добавляешь?</label><input type="number" id="addAmount" min="1" placeholder="Например, 200">
+      <button id="addMoney">Добавить в копилку</button>
+      <label for="spentAmount">Купил что-то для ухода? Укажи сумму расхода</label><input type="number" id="spentAmount" min="1" placeholder="Например, 400">
+      <button class="secondary" id="spendMoney">Записать покупку</button>
+      <p class="small" id="moneyMessage">Когда накопишь очередные 1000 сом, появится рекомендация покупки.</p>
+    </section>
+    <section class="card"><h2>Что купить следующим</h2><div id="recommendation"></div></section>
+    <section class="card"><h2>История</h2><div id="moneyHistory" class="small">Пока записей нет.</div></section>
+  </main>
+
+  <main id="rules" class="tab hidden">
+    <section class="card"><h2>Правила Glow Up</h2>
+      <div class="notice">Цель — здоровье и ухоженность, а не попытка переделать черты лица или добиться идеальной внешности.</div>
+      <div id="rulesList"></div>
+    </section>
+    <section class="card"><h2>Сон и положение тела</h2>
+      <p>Не обязательно спать на спине. Выбирай удобное положение — на боку или на спине, если так комфортно. Не заставляй себя лежать так, как страшно или неудобно.</p>
+      <p>Для подростков обычно рекомендуют 8–10 часов сна. Если хочешь вставать в 09:00, ориентир для отхода ко сну — около 22:30–23:00, учитывая время на засыпание.</p>
+      <p>Будильник ставь на время подъёма, а не на несколько ранних повторов. Если не выспался, не пытайся компенсировать это жёстким режимом.</p>
+    </section>
+    <section class="card"><h2>Важно про глаза и кожу</h2>
+      <p>Мешки и тёмные круги могут зависеть от наследственности, аллергии, особенностей кожи и других причин. Прохладная чистая салфетка на несколько минут может временно уменьшить припухлость, но не гарантирует исчезновения кругов.</p>
+      <p>Раз они заметны давно, расскажи родителям и обсуди это с врачом, особенно если отёк новый, сильный, болезненный или только с одной стороны.</p>
+      <p>Носогубные линии при улыбке — обычная часть мимики. Не нужно пытаться их убрать упражнениями или процедурами.</p>
+    </section>
+  </main>
+
+  <main id="settings" class="tab hidden">
+    <section class="card"><h2>Расписание напоминаний</h2>
+      <label for="wakeTime">Время подъёма</label><input type="time" id="wakeTime" value="09:00">
+      <label for="bedTime">Время отхода ко сну</label><input type="time" id="bedTime" value="22:30">
+      <label for="phoneTime">Время убрать телефон</label><input type="time" id="phoneTime" value="21:45">
+      <label for="waterInterval">Напоминать о воде примерно каждые (часы)</label><select id="waterInterval"><option value="2">2 часа</option><option value="3" selected>3 часа</option><option value="4">4 часа</option></select>
+      <label for="startDate">Первый день 30-дневного плана</label><input type="date" id="startDate">
+      <button id="saveSettings">Сохранить расписание</button>
+      <button class="secondary" id="enableNotify" style="margin-top:8px">Разрешить уведомления</button>
+      <p class="small">Напоминания не заменяют будильник телефона. Для гарантированного сигнала на сон/подъём поставь обычный будильник в приложении «Часы».</p>
+    </section>
+    <section class="card"><h2>Данные</h2><p>Отметки и копилка сохраняются в памяти этого браузера на устройстве.</p><button class="danger" id="clearData">Удалить весь прогресс</button></section>
+  </main>
+  <footer>GLOW UP 30 · Бережно к себе каждый день</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const defaultTasks=[
+ ["Утро","Умыться бережно, без горячей воды"],
+ ["Утро","Нанести увлажняющий крем"],
+ ["Утро","Нанести SPF перед выходом на улицу"],
+ ["День","Пить воду регулярно, ориентируясь на жажду"],
+ ["День","Прогуляться или подвигаться в удовольствие"],
+ ["Глаза","Если хочется — прохладная чистая салфетка на несколько минут"],
+ ["Вечер","Мягко очистить лицо и нанести крем"],
+ ["Сон","Убрать телефон за 30–60 минут до сна"],
+ ["Сон","Подготовиться ко сну и дать себе 8–10 часов"]
+];
+const phases=[
+ ["Дни 1–7 · Перезапуск","Наладить время сна, начать мягкое увлажнение, не трогать лицо и не покупать много средств."],
+ ["Дни 8–14 · Регулярность","Продолжать базовый уход, менять наволочку регулярно, гулять и следить за комфортом кожи."],
+ ["Дни 15–21 · Ухоженность","Поддерживать уход, аккуратно привести в порядок короткую стрижку, подобрать удобные комплекты одежды."],
+ ["Дни 22–30 · Закрепление","Не добавлять новые активные средства без необходимости, сравнить самочувствие и привычки, выбрать что оставить."]
+];
+const rules=[
+ "Не голодать, не пропускать приёмы пищи ради внешности и не устраивать жёсткие диеты.",
+ "Не ограничивать воду и не пытаться выпивать чрезмерное количество.",
+ "Не использовать лимон, соду, зубную пасту, спирт и грубые скрабы на лице.",
+ "Не выдавливать прыщи и не тереть область вокруг глаз.",
+ "Не использовать ретинол, сильные кислоты или отбеливающие средства без рекомендации специалиста.",
+ "Не покупать косметику только из-за рекламы. Проверять срок годности и прекращать использование при раздражении.",
+ "Не сравнивать своё лицо с фильтрами, чужими фото и идеализированными картинками.",
+ "Если кожа сильно раздражается, болит или состояние ухудшается — прекратить новое средство и сказать взрослому."
+];
+let data=JSON.parse(localStorage.getItem("glowup30")||"null")||{
+ startDate:todayKey(),wake:"09:00",bed:"22:30",phone:"21:45",waterInterval:3,saved:0,spent:0,
+ bought:[],history:[],checks:{},boughtCount:0
+};
+function save(){localStorage.setItem("glowup30",JSON.stringify(data));}
+function dayNumber(){let a=new Date(data.startDate+"T00:00:00"),b=new Date();return Math.max(1,Math.min(30,Math.floor((new Date(b.toDateString())-a)/86400000)+1));}
+function renderTasks(){
+ const k=todayKey();data.checks[k] ||= [];
+ $("tasks").innerHTML=defaultTasks.map((t,i)=>`<label class="task"><input type="checkbox" data-task="${i}" ${data.checks[k].includes(i)?"checked":""}><span><b>${t[0]}</b><br>${t[1]}</span></label>`).join("");
+ document.querySelectorAll("[data-task]").forEach(el=>el.addEventListener("change",()=>{let a=data.checks[k];let n=+el.dataset.task;if(el.checked&&!a.includes(n))a.push(n);if(!el.checked)data.checks[k]=a.filter(x=>x!==n);save();renderProgress();}));
+}
+function renderProgress(){
+ let done=(data.checks[todayKey()]||[]).length,total=defaultTasks.length,p=Math.round(done/total*100);
+ $("percent").textContent=p+"%";$("progressBar").style.width=p+"%";$("taskCount").textContent=done+" / "+total;
+ $("dayPill").textContent="ДЕНЬ "+dayNumber()+" / 30";$("dayCount").textContent=dayNumber()+" из 30";
+ $("dateLabel").textContent=new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function renderPlan(){$("phasePlan").innerHTML=phases.map(x=>`<div class="purchase"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");$("rulesList").innerHTML=rules.map(x=>`<div class="task"><span>✓ ${x}</span></div>`).join("");}
+const products=[
+ {name:"Увлажняющий крем для сухой кожи",desc:"Первый приоритет. Ищи простой крем без сильной отдушки; подойдут средства с глицерином или церамидами.",cost:450},
+ {name:"Мягкое средство для умывания",desc:"Нежный гель или крем-гель без скрабирующих частиц. Если кожа хорошо переносит воду, не спеши покупать.",cost:350},
+ {name:"Солнцезащитное средство SPF 30–50",desc:"Широкий спектр защиты. Выбирай комфортную формулу, которой будешь пользоваться регулярно.",cost:700},
+ {name:"Бальзам для губ",desc:"Простой бальзам без сильного аромата, если губы сохнут.",cost:150}
+];
+function renderMoney(){
+ $("savedTotal").textContent=data.saved+" сом";let next=(Math.floor(data.saved/1000)+1)*1000;$("nextMilestone").textContent=next+" сом";
+ let achieved=Math.floor(data.saved/1000);
+ let bought=data.boughtCount||0;
+ let p=products[Math.min(bought,products.length-1)];
+ $("recommendation").innerHTML=`<div class="purchase"><span class="pill">Следующая рекомендация</span><h3 style="margin-top:10px">${p.name}</h3><p>${p.desc}</p><b>Ориентир: ${p.cost} сом</b></div><p class="small">Цены примерные, проверь стоимость и состав в магазине. Не покупай всё сразу. Отмечай покупку кнопкой «Записать покупку» и впиши название в историю вручную, если хочешь.</p>`;
+ $("moneyMessage").textContent=achieved>0?`Уже достигнуто отметок по 1000 сом: ${achieved}. Следующая цель — ${next} сом.`:`Осталось накопить ${1000-data.saved} сом до первой отметки в 1000 сом.`;
+ $("moneyHistory").innerHTML=data.history.length?data.history.slice().reverse().map(h=>`<div class="purchase">${h.date} · ${h.text}</div>`).join(""):"Пока записей нет.";
+}
+function renderSchedule(){
+ $("wakeDisplay").textContent=data.wake;$("bedDisplay").textContent=data.bed;$("phoneDisplay").textContent=data.phone;$("alarmDisplay").textContent=data.wake;
+ $("wakeTime").value=data.wake;$("bedTime").value=data.bed;$("phoneTime").value=data.phone;$("waterInterval").value=data.waterInterval;$("startDate").value=data.startDate;
+ $("sleepAdvice").textContent=`Если подъём в ${data.wake}, ориентир для сна — около ${data.bed}. Старайся получить 8–10 часов сна; если не получается, постепенно сдвигай режим.`;
+}
+function notify(title,body){if("Notification"in window&&Notification.permission==="granted"){new Notification(title,{body});}else{$("reminderStatus").textContent="Уведомления не разрешены. Нажми «Разрешить уведомления»."}}
+$("enableNotify").onclick=async()=>{if(!("Notification"in window)){alert("Этот браузер не поддерживает уведомления.");return;}let p=await Notification.requestPermission();$("reminderStatus").textContent=p==="granted"?"Уведомления разрешены. Оставь приложение активным для напоминаний.":"Разрешение не получено.";};
+$("testNotify").onclick=()=>notify("GLOW UP 30","Тестовое напоминание работает ✨");
+$("saveSettings").onclick=()=>{data.wake=$("wakeTime").value||"09:00";data.bed=$("bedTime").value||"22:30";data.phone=$("phoneTime").value||"21:45";data.waterInterval=+$("waterInterval").value;data.startDate=$("startDate").value||todayKey();save();renderSchedule();renderProgress();alert("Расписание сохранено! Для будильника также настрой приложение «Часы».");};
+$("addMoney").onclick=()=>{let n=+$("addAmount").value;if(!n||n<1){alert("Введи сумму больше нуля.");return;}let before=Math.floor(data.saved/1000);data.saved+=n;let after=Math.floor(data.saved/1000);data.history.push({date:new Date().toLocaleDateString("ru-RU"),text:`+${n} сом · пополнение`});$("addAmount").value="";save();renderMoney();if(after>before)alert("Поздравляю! Ты достиг отметки "+(after*1000)+" сом. Проверь рекомендацию следующей покупки.");};
+$("spendMoney").onclick=()=>{let n=+$("spentAmount").value;if(!n||n<1){alert("Введи сумму покупки.");return;}if(n>data.saved){alert("В копилке пока недостаточно денег. Не уходи в минус.");return;}data.saved-=n;data.spent+=n;data.boughtCount=(data.boughtCount||0)+1;data.history.push({date:new Date().toLocaleDateString("ru-RU"),text:`−${n} сом · покупка №${data.boughtCount}`});$("spentAmount").value="";save();renderMoney();};
+$("resetToday").onclick=()=>{if(confirm("Снять все отметки за сегодня?")){data.checks[todayKey()]=[];save();renderTasks();renderProgress();}};
+$("clearData").onclick=()=>{if(confirm("Точно удалить все отметки, расписание и копилку? Это нельзя отменить.")){localStorage.removeItem("glowup30");location.reload();}};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));});
+let lastReminder={};
+function checkReminders(){
+ if(!("Notification"in window)||Notification.permission!=="granted")return;
+ let now=new Date(),hh=String(now.getHours()).padStart(2,"0"),mm=String(now.getMinutes()).padStart(2,"0"),time=hh+":"+mm,k=todayKey();
+ const send=(id,title,body)=>{if(lastReminder[id]!==k){notify(title,body);lastReminder[id]=k;}};
+ if(time===data.wake)send("morning","GLOW UP 30","Доброе утро! Начни день спокойно: умывание, крем и SPF перед улицей.");
+ let wakeParts=data.wake.split(":").map(Number);let wakeMinutes=wakeParts[0]*60+wakeParts[1];let nowMinutes=now.getHours()*60+now.getMinutes();let elapsed=nowMinutes-wakeMinutes;let interval=Number(data.waterInterval||3)*60;if(elapsed>=0&&elapsed>0&&elapsed%interval===0)send("water-"+elapsed,"Пауза на воду","Сделай паузу и попей воды, если хочется. Не нужно заставлять себя пить.");
+ if(time===data.phone)send("phone","Пора отложить телефон","Сделай спокойный вечерний ритуал и подготовься ко сну.");
+ if(time===data.bed)send("bed","Время готовиться ко сну","Приглуши свет, умойся, нанеси крем и ложись отдыхать.");
+ if(time===data.wake)send("wake","Время подъёма","Доброе утро! Выключи будильник и начинай день без спешки.");
+}
+renderTasks();renderProgress();renderPlan();renderMoney();renderSchedule();
+if("Notification"in window){$("reminderStatus").textContent=Notification.permission==="granted"?"Уведомления разрешены.":"Нужно разрешить уведомления в настройках.";}
+// Check each minute; browser timers may pause when page is in background.
+setInterval(checkReminders,30000);
+</script>
+</body>
+</html>
